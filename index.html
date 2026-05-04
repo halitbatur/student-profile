@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Class of 2026 — Student Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ==========================================================
+     Class of 2026 — Cinematic Student Profile Template
+     ----------------------------------------------------------
+     To customize per student: edit the STUDENT object near the
+     bottom of this file (search "STUDENT DATA"). Replace the
+     image and video URLs with your own files.
+     ========================================================== */
+
+  :root {
+    --cream:        #F5EFE3;
+    --cream-deep:   #ECE3D1;
+    --paper:        #FBF7EE;
+    --ink:          #1F1B16;
+    --ink-soft:     #4A4239;
+    --ink-mute:     #7A7062;
+    --sage:         #8A9A7B;
+    --sage-deep:    #5E6E55;
+    --gold:         #B8924A;
+    --gold-deep:    #8C6A2E;
+    --terracotta:   #C97B4F;
+    --rule:         rgba(31, 27, 22, 0.18);
+    --rule-soft:    rgba(31, 27, 22, 0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Subtle paper grain across the whole page */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image:
+      radial-gradient(rgba(60, 45, 25, 0.06) 1px, transparent 1px),
+      radial-gradient(rgba(60, 45, 25, 0.04) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 1px 2px;
+  }
+
+  .serif { font-family: 'Cormorant Garamond', serif; }
+  .script { font-family: 'Caveat', cursive; }
+
+  /* ============================================================
+     UTILITY: top thin frame line that runs the whole document
+     ============================================================ */
+  .frame-edge {
+    position: fixed;
+    left: 32px; right: 32px;
+    pointer-events: none;
+    z-index: 2;
+    border-color: var(--rule);
+  }
+  .frame-top    { top: 24px;    border-top: 1px solid; }
+  .frame-bottom { bottom: 24px; border-bottom: 1px solid; }
+
+  .corner {
+    position: fixed;
+    width: 14px; height: 14px;
+    border: 1px solid var(--rule);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .corner.tl { top: 17px;    left: 25px;   border-right: 0; border-bottom: 0; }
+  .corner.tr { top: 17px;    right: 25px;  border-left: 0;  border-bottom: 0; }
+  .corner.bl { bottom: 17px; left: 25px;   border-right: 0; border-top: 0; }
+  .corner.br { bottom: 17px; right: 25px;  border-left: 0;  border-top: 0; }
+
+  /* Top masthead */
+  .masthead {
+    position: fixed;
+    top: 24px;
+    left: 0; right: 0;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 56px;
+    transform: translateY(-4px);
+    pointer-events: none;
+  }
+  .masthead .school {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    background: var(--cream);
+    padding: 0 14px;
+  }
+  .masthead .year {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.32em;
+    color: var(--ink-mute);
+    background: var(--cream);
+    padding: 0 14px;
+  }
+
+  /* Side rail page progress */
+  .progress-rail {
+    position: fixed;
+    right: 56px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: flex-end;
+  }
+  .progress-rail .step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink-mute);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: color .4s ease, transform .4s ease;
+  }
+  .progress-rail .step .label { opacity: 0.55; }
+  .progress-rail .step .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    border: 1px solid var(--ink-mute);
+    background: transparent;
+    transition: background .3s, border-color .3s, transform .3s;
+  }
+  .progress-rail .step.active { color: var(--ink); }
+  .progress-rail .step.active .label { opacity: 1; }
+  .progress-rail .step.active .dot {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: scale(1.3);
+  }
+
+  /* ============================================================
+     SECTION 1 — HERO with autoplay video
+     ============================================================ */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    padding: 112px 80px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .hero-text {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--gold-deep);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    letter-spacing: 0.06em;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow .line {
+    width: 56px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero-eyebrow .ornament {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 0.4em;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(64px, 8.6vw, 132px);
+    line-height: 0.92;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .hero-name .first { display: block; }
+  .hero-name .last  {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink-soft);
+    text-indent: 0.6em;
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    max-width: 520px;
+  }
+  .hero-meta .meta-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .hero-meta .meta-cell .k {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    font-weight: 500;
+  }
+  .hero-meta .meta-cell .v {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--ink);
+    font-style: italic;
+  }
+  .hero-meta .divider {
+    width: 1px;
+    height: 28px;
+    background: var(--rule);
+  }
+
+  .hero-signature {
+    margin-top: 36px;
+    font-family: 'Caveat', cursive;
+    font-size: 38px;
+    color: var(--sage-deep);
+    line-height: 1;
+    transform: rotate(-2deg);
+    display: inline-block;
+  }
+  .hero-signature::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 1px;
+    background: var(--sage);
+    margin-top: 4px;
+    transform: rotate(2deg);
+    transform-origin: left;
+    opacity: 0.6;
+  }
+
+  /* Video frame — looks like a portrait tintype */
+  .hero-video {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    max-width: 560px;
+    justify-self: end;
+  }
+  .hero-video .matte {
+    position: absolute;
+    inset: -22px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.6) inset,
+      0 30px 60px -28px rgba(31, 27, 22, 0.35),
+      0 8px 18px -8px rgba(31, 27, 22, 0.18);
+  }
+  .hero-video .matte::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid var(--rule-soft);
+    pointer-events: none;
+  }
+  .hero-video .frame {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #1a1612;
+  }
+  .hero-video video,
+  .hero-video .video-placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-video .video-placeholder {
+    background:
+      repeating-linear-gradient(135deg,
+        #2a221a 0 14px,
+        #221b14 14px 28px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(245, 239, 227, 0.7);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 24px;
+  }
+
+  .hero-video .caption {
+    position: absolute;
+    bottom: -54px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-mute);
+    letter-spacing: 0.04em;
+  }
+  .hero-video .caption::before {
+    content: "❦";
+    color: var(--gold);
+    margin-right: 10px;
+    font-style: normal;
+    font-size: 12px;
+  }
+  .hero-video .caption::after {
+    content: "❦";
+    color: var(--gold);
+    margin-left: 10px;
+    font-style: normal;
+    font-size: 12px;
+  }
+
+  .hero-video .play-pill {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: rgba(31, 27, 22, 0.55);
+    backdrop-filter: blur(6px);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    z-index: 3;
+  }
+  .hero-video .play-pill .pulse {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 0 rgba(184, 146, 74, 0.7);
+    animation: pulse 2.2s ease-out infinite;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(184, 146, 74, 0.7); }
+    70%  { box-shadow: 0 0 0 10px rgba(184, 146, 74, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(184, 146, 74, 0); }
+  }
+
+  .mute-toggle {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    background: rgba(31, 27, 22, 0.55);
+    backdrop-filter: blur(6px);
+    border: 0;
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .25s ease;
+  }
+  .mute-toggle:hover { background: rgba(31, 27, 22, 0.75); }
+
+  /* Pull quote / opening epigraph */
+  .epigraph {
+    grid-column: 1 / -1;
+    align-self: end;
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    padding-top: 64px;
+    margin-top: 64px;
+    border-top: 1px solid var(--rule);
+  }
+  .epigraph .index {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    white-space: nowrap;
+  }
+  .epigraph .text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(20px, 1.8vw, 26px);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 760px;
+  }
+
+  /* ============================================================
+     SECTION 2 — BIOGRAPHY
+     ============================================================ */
+  .bio {
+    padding: 160px 80px 140px;
+    position: relative;
+  }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 64px;
+    align-items: end;
+    margin-bottom: 80px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section-head .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 96px;
+    line-height: 0.8;
+    color: var(--gold);
+    font-style: italic;
+  }
+  .section-head .num small {
+    display: block;
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    color: var(--ink-mute);
+    margin-top: 14px;
+  }
+  .section-head .title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(40px, 4.6vw, 68px);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .section-head .title em {
+    font-style: italic;
+    color: var(--sage-deep);
+  }
+
+  .bio-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 96px;
+    align-items: start;
+  }
+
+  .bio-aside {
+    position: sticky;
+    top: 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .bio-aside .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .bio-aside .stat:last-child { border-bottom: 0; }
+  .bio-aside .stat .k {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    font-weight: 500;
+  }
+  .bio-aside .stat .v {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--ink);
+  }
+  .bio-aside .stat .v.italic { font-style: italic; color: var(--sage-deep); }
+
+  .bio-body {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    max-width: 680px;
+    text-wrap: pretty;
+  }
+  .bio-body p { margin-bottom: 1.25em; }
+  .bio-body p:first-of-type::first-letter {
+    font-family: 'Cormorant Garamond', serif;
+    float: left;
+    font-size: 76px;
+    line-height: 0.85;
+    padding: 6px 14px 0 0;
+    color: var(--gold-deep);
+    font-weight: 400;
+  }
+  .bio-body p:first-of-type::first-line {
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+
+  .bio-quote {
+    margin: 56px 0 0;
+    padding: 32px 0 0;
+    border-top: 1px solid var(--rule);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 28px;
+    line-height: 1.45;
+    color: var(--ink);
+    max-width: 620px;
+    text-wrap: balance;
+  }
+  .bio-quote::before {
+    content: "“";
+    display: block;
+    font-size: 80px;
+    line-height: 0.4;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .bio-quote .attr {
+    display: block;
+    margin-top: 20px;
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  /* ============================================================
+     SECTION 3 — PHOTO GALLERY
+     ============================================================ */
+  .gallery {
+    padding: 120px 80px 140px;
+    background: var(--cream-deep);
+    position: relative;
+  }
+  .gallery::before, .gallery::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    height: 1px;
+    background: var(--rule);
+  }
+  .gallery::before { top: 0; }
+  .gallery::after  { bottom: 0; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 90px;
+    grid-auto-flow: dense;
+    gap: 14px;
+  }
+
+  .photo {
+    position: relative;
+    overflow: hidden;
+    background: var(--paper);
+    cursor: pointer;
+  }
+  .photo .img {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 1.2s cubic-bezier(.2,.6,.2,1), filter 0.6s ease;
+    filter: saturate(0.85) contrast(0.96);
+  }
+  .photo .img.placeholder {
+    background:
+      radial-gradient(ellipse at 30% 25%, rgba(184, 146, 74, 0.10), transparent 55%),
+      radial-gradient(ellipse at 75% 80%, rgba(138, 154, 123, 0.10), transparent 60%),
+      repeating-linear-gradient(45deg,
+        rgba(31,27,22,0.05) 0 8px,
+        rgba(31,27,22,0.015) 8px 16px),
+      var(--paper);
+  }
+  .photo .img.placeholder::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px dashed rgba(31, 27, 22, 0.18);
+    pointer-events: none;
+  }
+  .photo .placeholder-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--ink-soft);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    pointer-events: none;
+    text-align: center;
+    padding: 18px;
+    z-index: 2;
+  }
+  .photo .placeholder-label .icon {
+    width: 38px; height: 38px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--gold-deep);
+    background: var(--paper);
+    margin-bottom: 4px;
+  }
+  .photo .placeholder-label .ph-caption {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: var(--ink-soft);
+    max-width: 80%;
+    line-height: 1.35;
+    margin-top: 4px;
+  }
+  .photo .placeholder-label .ph-hint {
+    color: var(--ink-mute);
+    opacity: 0.65;
+    font-size: 8px;
+  }
+
+  .photo:hover .img {
+    transform: scale(1.06);
+    filter: saturate(1) contrast(1);
+  }
+
+  .photo .caption {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    right: 16px;
+    z-index: 2;
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .4s ease, transform .4s ease;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.4);
+  }
+  .photo .caption .num {
+    display: block;
+    font-style: normal;
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+      rgba(31, 27, 22, 0.7) 0%,
+      rgba(31, 27, 22, 0.0) 50%);
+    opacity: 0;
+    transition: opacity .4s ease;
+    pointer-events: none;
+  }
+  .photo:hover::after,
+  .photo:hover .caption {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Mosaic positioning — 10 cells tiling a 12-col grid with no gaps.
+     Row layout (each row = grid-auto-rows × span):
+       Row band A (rows 1-6):   p1 (5x6)  | p2 (4x3) p3 (3x3) | p4 (4x3) p5 (3x3)
+       Row band B (rows 7-12):  p6 (4x6)  | p7 (4x3) p8 (4x3) | p9 (3x6) ...
+       Row band C (rows 13-18): p9 spans + p10 (8x6) wide finale
+     Implemented with explicit spans + dense auto-flow so it tiles. */
+  .photo.p1  { grid-column: span 5; grid-row: span 6; }
+  .photo.p2  { grid-column: span 4; grid-row: span 3; }
+  .photo.p3  { grid-column: span 3; grid-row: span 3; }
+  .photo.p4  { grid-column: span 3; grid-row: span 3; }
+  .photo.p5  { grid-column: span 4; grid-row: span 3; }
+  .photo.p6  { grid-column: span 4; grid-row: span 6; }
+  .photo.p7  { grid-column: span 5; grid-row: span 3; }
+  .photo.p8  { grid-column: span 3; grid-row: span 6; }
+  .photo.p9  { grid-column: span 5; grid-row: span 3; }
+  .photo.p10 { grid-column: span 12; grid-row: span 5; }
+
+  .gallery-foot {
+    margin-top: 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ink-mute);
+    font-size: 14px;
+  }
+  .gallery-foot .count {
+    color: var(--ink);
+    letter-spacing: 0.06em;
+  }
+
+  /* ============================================================
+     SECTION 4 — CLOSING
+     ============================================================ */
+  .closing {
+    padding: 160px 80px 140px;
+    text-align: center;
+    position: relative;
+  }
+  .closing .ornament {
+    color: var(--gold);
+    font-size: 16px;
+    letter-spacing: 0.6em;
+    margin-bottom: 36px;
+  }
+  .closing .farewell {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(40px, 5.4vw, 78px);
+    line-height: 1.05;
+    color: var(--ink);
+    max-width: 18ch;
+    margin: 0 auto 32px;
+    text-wrap: balance;
+  }
+  .closing .farewell em { font-style: italic; color: var(--sage-deep); }
+  .closing .from {
+    font-family: 'Caveat', cursive;
+    font-size: 32px;
+    color: var(--gold-deep);
+    margin-top: 24px;
+  }
+  .closing .stamp {
+    margin: 64px auto 0;
+    width: 132px; height: 132px;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--ink-mute);
+    font-family: 'Cormorant Garamond', serif;
+    transform: rotate(-6deg);
+    position: relative;
+  }
+  .closing .stamp::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed var(--rule);
+    border-radius: 50%;
+  }
+  .closing .stamp .y {
+    font-size: 32px;
+    font-style: italic;
+    color: var(--gold-deep);
+    line-height: 1;
+  }
+  .closing .stamp .l {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  /* ============================================================
+     ENTRANCE + REVEAL ANIMATIONS
+     ============================================================ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 1.1s cubic-bezier(.2,.6,.2,1),
+      transform 1.1s cubic-bezier(.2,.6,.2,1);
+    transition-delay: var(--delay, 0ms);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-blur {
+    filter: blur(8px);
+    opacity: 0;
+    transform: scale(1.02);
+    transition:
+      filter 1.4s ease,
+      opacity 1.4s ease,
+      transform 1.4s ease;
+    transition-delay: var(--delay, 0ms);
+  }
+  .reveal-blur.in {
+    filter: blur(0);
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* On-load hero entrance is already triggered by reveal.in toggled in JS */
+
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; padding: 110px 32px 60px; }
+    .hero-video { max-width: 100%; justify-self: stretch; margin-top: 24px; }
+    .bio { padding: 100px 32px; }
+    .gallery { padding: 80px 32px 100px; }
+    .closing { padding: 100px 32px; }
+    .section-head { grid-template-columns: 1fr; gap: 16px; }
+    .bio-grid { grid-template-columns: 1fr; gap: 36px; }
+    .progress-rail, .masthead { display: none; }
+    .photo.p1, .photo.p2, .photo.p3, .photo.p4, .photo.p5,
+    .photo.p6, .photo.p7, .photo.p8, .photo.p9, .photo.p10 {
+      grid-column: span 12; grid-row: span 4;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Decorative frame -->
+  <div class="frame-edge frame-top"></div>
+  <div class="frame-edge frame-bottom"></div>
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="school" id="m-school">[ School Name ]</div>
+    <div class="year" id="m-year">CLASS OF 2026</div>
+  </header>
+
+  <!-- Side progress rail -->
+  <nav class="progress-rail" aria-hidden="true">
+    <a href="#hero" class="step" data-section="hero">
+      <span class="label">I · Portrait</span>
+      <span class="dot"></span>
+    </a>
+    <a href="#bio" class="step" data-section="bio">
+      <span class="label">II · Biography</span>
+      <span class="dot"></span>
+    </a>
+    <a href="#gallery" class="step" data-section="gallery">
+      <span class="label">III · Memories</span>
+      <span class="dot"></span>
+    </a>
+    <a href="#closing" class="step" data-section="closing">
+      <span class="label">IV · Farewell</span>
+      <span class="dot"></span>
+    </a>
+  </nav>
+
+  <!-- =========================================================
+       SECTION 1 — HERO
+       ========================================================= -->
+  <section class="hero" id="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow reveal" style="--delay: 100ms;">
+        <span class="line"></span>
+        <span>A Portrait of</span>
+        <span class="ornament">·  ·  ·</span>
+      </div>
+
+      <h1 class="hero-name reveal" style="--delay: 250ms;">
+        <span class="first" id="f-first">Amelia</span>
+        <span class="last"  id="f-last">Whitmore</span>
+      </h1>
+
+      <div class="hero-meta reveal" style="--delay: 450ms;">
+        <div class="meta-cell">
+          <span class="k">Grade</span>
+          <span class="v" id="f-grade">Sixth · Form A</span>
+        </div>
+        <span class="divider"></span>
+        <div class="meta-cell">
+          <span class="k">Born</span>
+          <span class="v" id="f-born">November · 2014</span>
+        </div>
+        <span class="divider"></span>
+        <div class="meta-cell">
+          <span class="k">Hometown</span>
+          <span class="v" id="f-home">Riverbend, OR</span>
+        </div>
+      </div>
+
+      <div class="hero-signature reveal" style="--delay: 650ms;" id="f-signature">~ Amelia, '26</div>
+    </div>
+
+    <figure class="hero-video reveal-blur" style="--delay: 200ms;">
+      <div class="matte"></div>
+      <div class="frame">
+        <div class="play-pill">
+          <span class="pulse"></span>
+          <span>Now playing</span>
+        </div>
+        <!-- VIDEO: Replace src below with the student's video URL -->
+        <video id="hero-video"
+               autoplay muted loop playsinline
+               poster=""
+               aria-label="Student video">
+          <!-- <source src="videos/amelia.mp4" type="video/mp4"> -->
+        </video>
+        <div class="video-placeholder" id="video-placeholder">
+          <div>
+            ╭ video placeholder ╮<br/><br/>
+            drop in<br/>
+            <strong style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; letter-spacing: 0; text-transform: none; display: block; margin: 8px 0;">student.mp4</strong>
+            (autoplays, muted, loops)<br/><br/>
+            ╰  ·  ·  ·  ·  ╯
+          </div>
+        </div>
+        <button class="mute-toggle" id="muteToggle" aria-label="Toggle sound">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" id="muteIcon">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+          <span id="muteLabel">Sound on</span>
+        </button>
+      </div>
+      <figcaption class="caption">A short film, made with love</figcaption>
+    </figure>
+
+    <div class="epigraph reveal" style="--delay: 800ms;">
+      <span class="index">§ Foreword</span>
+      <p class="text" id="f-foreword">
+        Six years ago she walked through these doors with two front teeth missing
+        and a backpack twice her size. Today she walks out of them taller, kinder,
+        braver — and ready for whatever comes next.
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 2 — BIOGRAPHY
+       ========================================================= -->
+  <section class="bio" id="bio">
+    <div class="section-head">
+      <div class="num reveal">II<small>Biography</small></div>
+      <h2 class="title reveal" style="--delay: 100ms;">
+        Her <em>story</em>, in her<br/>own small chapter.
+      </h2>
+    </div>
+
+    <div class="bio-grid">
+      <aside class="bio-aside">
+        <div class="stat reveal"><span class="k">Favorite subject</span><span class="v italic" id="f-subject">Creative writing</span></div>
+        <div class="stat reveal" style="--delay: 80ms;"><span class="k">Loves</span><span class="v" id="f-loves">Astronomy & cats</span></div>
+        <div class="stat reveal" style="--delay: 160ms;"><span class="k">Best at</span><span class="v" id="f-bestat">Making people laugh</span></div>
+        <div class="stat reveal" style="--delay: 240ms;"><span class="k">Aspires to</span><span class="v italic" id="f-aspire">Write a novel</span></div>
+        <div class="stat reveal" style="--delay: 320ms;"><span class="k">Years here</span><span class="v" id="f-years">2020 — 2026</span></div>
+      </aside>
+
+      <div class="bio-body reveal" style="--delay: 200ms;">
+        <p id="f-bio-1">
+          Amelia arrived in Mrs. Carter's first-grade classroom in the autumn of 2020,
+          carrying a notebook of invented animals and an opinion about every one of them.
+          She has been writing, drawing, and gently bossing her classmates ever since.
+        </p>
+        <p id="f-bio-2">
+          Across six years she has played the elf in the winter pageant, captained
+          the spelling team, learned the violin (and then the ukulele, which stuck),
+          and quietly become the friend everyone goes to when they have lost a sweater
+          or a feeling. She is the keeper of the lost-and-found and the lost-and-found
+          of friendships.
+        </p>
+        <p id="f-bio-3">
+          She leaves us with a stack of stories, a closet of artwork, and a long-running
+          campaign for school cats. Whatever she becomes — and we suspect it will be
+          extraordinary — we will always be the place she first learned the shape of her
+          own name in cursive.
+        </p>
+
+        <blockquote class="bio-quote reveal" style="--delay: 300ms;">
+          <span id="f-quote">If I could give the next sixth-graders one piece of advice, it would be: read the weird books. The weird books are the best ones.</span>
+          <span class="attr" id="f-quote-attr">— Amelia, in her own words</span>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 3 — GALLERY
+       ========================================================= -->
+  <section class="gallery" id="gallery">
+    <div class="section-head">
+      <div class="num reveal">III<small>The Memory Book</small></div>
+      <h2 class="title reveal" style="--delay: 100ms;">
+        Eight <em>moments</em> we will<br/>not forget.
+      </h2>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- Photo cards are rendered by JS so captions/placeholders stay in sync -->
+    </div>
+
+    <div class="gallery-foot">
+      <span class="count" id="gallery-count">X photographs</span>
+      <span>Hover to remember · ✦ · A keepsake from the Class of 2026</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 4 — CLOSING
+       ========================================================= -->
+  <section class="closing" id="closing">
+    <div class="ornament reveal">·  ·  ❦  ·  ·</div>
+    <h2 class="farewell reveal" style="--delay: 120ms;">
+      Go gently, <em>shine brightly</em>,<br/>and come visit us.
+    </h2>
+    <p class="from reveal" style="--delay: 240ms;">
+      With love, your teachers
+    </p>
+    <div class="stamp reveal" style="--delay: 360ms;">
+      <span class="l">Class of</span>
+      <span class="y">2026</span>
+      <span class="l">Graduate</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STUDENT DATA  ←  EDIT THIS PER STUDENT
+       ========================================================= -->
+  <script>
+    /* ================================================================
+       STUDENT DATA — change these fields to customize per student.
+       Image URLs can be local paths (e.g. "photos/amelia/01.jpg") or
+       remote URLs. Leave a value as "" to show the placeholder.
+       ================================================================ */
+    const STUDENT = {
+      school:     "Riverbend Elementary",
+      year:       "Class of 2026",
+
+      first:      "Amelia",
+      last:       "Whitmore",
+      grade:      "Sixth · Form A",
+      born:       "November · 2014",
+      hometown:   "Riverbend, OR",
+      signature:  "~ Amelia, '26",
+
+      // Hero video — replace with the student's video file
+      videoSrc:   "",                 // e.g. "videos/amelia.mp4"
+      videoPoster:"",                 // optional still frame
+
+      foreword:
+        "Six years ago she walked through these doors with two front teeth missing " +
+        "and a backpack twice her size. Today she walks out of them taller, kinder, " +
+        "braver — and ready for whatever comes next.",
+
+      // Biography sidebar
+      favoriteSubject: "Creative writing",
+      loves:           "Astronomy & cats",
+      bestAt:          "Making people laugh",
+      aspires:         "Write a novel",
+      years:           "2020 — 2026",
+
+      // Biography paragraphs
+      bio: [
+        "Amelia arrived in Mrs. Carter's first-grade classroom in the autumn of 2020, carrying a notebook of invented animals and an opinion about every one of them. She has been writing, drawing, and gently bossing her classmates ever since.",
+        "Across six years she has played the elf in the winter pageant, captained the spelling team, learned the violin (and then the ukulele, which stuck), and quietly become the friend everyone goes to when they have lost a sweater or a feeling. She is the keeper of the lost-and-found and the lost-and-found of friendships.",
+        "She leaves us with a stack of stories, a closet of artwork, and a long-running campaign for school cats. Whatever she becomes — and we suspect it will be extraordinary — we will always be the place she first learned the shape of her own name in cursive."
+      ],
+
+      // Pull quote
+      quote:    "If I could give the next sixth-graders one piece of advice, it would be: read the weird books. The weird books are the best ones.",
+      quoteBy:  "— Amelia, in her own words",
+
+      // Gallery — 8 photos. Each: { src, caption }. Leave src "" for placeholder.
+      photos: [
+        { src: "", caption: "First day, first grade — September 2020" },
+        { src: "", caption: "Reading buddy with the kindergartners" },
+        { src: "", caption: "Winter pageant, third grade" },
+        { src: "", caption: "Field trip to the observatory" },
+        { src: "", caption: "Spelling team, undefeated season" },
+        { src: "", caption: "Painting the school mural" },
+        { src: "", caption: "Sports day — the long jump" },
+        { src: "", caption: "With her best friend at recess" },
+        { src: "", caption: "Science fair — the volcano" },
+        { src: "", caption: "Last bell, last day" },
+      ],
+    };
+
+    /* ================================================================
+       Render data into the page
+       ================================================================ */
+    (function applyStudentData() {
+      const set = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+      set('m-school',    STUDENT.school);
+      set('m-year',      STUDENT.year ? STUDENT.year.toUpperCase() : '');
+      set('f-first',     STUDENT.first);
+      set('f-last',      STUDENT.last);
+      set('f-grade',     STUDENT.grade);
+      set('f-born',      STUDENT.born);
+      set('f-home',      STUDENT.hometown);
+      set('f-signature', STUDENT.signature);
+      set('f-foreword',  STUDENT.foreword);
+      set('f-subject',   STUDENT.favoriteSubject);
+      set('f-loves',     STUDENT.loves);
+      set('f-bestat',    STUDENT.bestAt);
+      set('f-aspire',    STUDENT.aspires);
+      set('f-years',     STUDENT.years);
+      set('f-bio-1',     STUDENT.bio?.[0]);
+      set('f-bio-2',     STUDENT.bio?.[1]);
+      set('f-bio-3',     STUDENT.bio?.[2]);
+      set('f-quote',     STUDENT.quote);
+      set('f-quote-attr',STUDENT.quoteBy);
+
+      // Hero video
+      const video = document.getElementById('hero-video');
+      const placeholder = document.getElementById('video-placeholder');
+      if (STUDENT.videoSrc) {
+        const source = document.createElement('source');
+        source.src = STUDENT.videoSrc;
+        source.type = 'video/mp4';
+        video.appendChild(source);
+        if (STUDENT.videoPoster) video.poster = STUDENT.videoPoster;
+        video.style.display = 'block';
+        placeholder.style.display = 'none';
+        video.load();
+      } else {
+        video.style.display = 'none';
+        placeholder.style.display = 'flex';
+      }
+
+      // Gallery
+      const grid = document.getElementById('gallery-grid');
+      const placements = ['p1','p2','p3','p4','p5','p6','p7','p8','p9','p10'];
+      const numerals = ['I','II','III','IV','V','VI','VII','VIII','IX','X'];
+      grid.innerHTML = STUDENT.photos.map((photo, i) => `
+        <figure class="photo ${placements[i]} reveal" style="--delay: ${i * 60}ms;">
+          <div class="img ${photo.src ? '' : 'placeholder'}"
+               ${photo.src ? `style="background-image:url('${photo.src}')"` : ''}></div>
+          ${photo.src ? '' : `
+            <div class="placeholder-label">
+              <span class="icon">${numerals[i]}</span>
+              <span>photo ${String(i + 1).padStart(2,'0')}</span>
+              ${photo.caption ? `<span class="ph-caption">“${photo.caption}”</span>` : ''}
+              <span class="ph-hint">drop image here</span>
+            </div>
+          `}
+          <figcaption class="caption">
+            <span class="num">N° ${String(i + 1).padStart(2,'0')}</span>
+            ${photo.caption || ''}
+          </figcaption>
+        </figure>
+      `).join('');
+
+      // Gallery counter
+      const cnt = STUDENT.photos.length;
+      const counterEl = document.getElementById('gallery-count');
+      if (counterEl) {
+        const roman = ['','I','II','III','IV','V','VI','VII','VIII','IX','X'][cnt] || cnt;
+        counterEl.textContent = `${roman} photographs`;
+      }
+    })();
+
+    /* ================================================================
+       Mute toggle for hero video
+       ================================================================ */
+    (function muteToggle(){
+      const video = document.getElementById('hero-video');
+      const btn   = document.getElementById('muteToggle');
+      const lbl   = document.getElementById('muteLabel');
+      const ico   = document.getElementById('muteIcon');
+      if (!video || !btn) return;
+      btn.addEventListener('click', () => {
+        video.muted = !video.muted;
+        if (video.muted) {
+          lbl.textContent = 'Sound on';
+          ico.innerHTML = '<path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+        } else {
+          lbl.textContent = 'Mute';
+          ico.innerHTML = '<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+        }
+      });
+    })();
+
+    /* ================================================================
+       Scroll reveals
+       ================================================================ */
+    (function reveals(){
+      const els = document.querySelectorAll('.reveal, .reveal-blur');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -60px 0px" });
+      els.forEach(el => io.observe(el));
+
+      // Trigger initial hero reveals on load (in case they're already visible)
+      setTimeout(() => {
+        document.querySelectorAll('#hero .reveal, #hero .reveal-blur').forEach(el => el.classList.add('in'));
+      }, 60);
+    })();
+
+    /* ================================================================
+       Side rail active section
+       ================================================================ */
+    (function railActive(){
+      const sections = ['hero','bio','gallery','closing'].map(id => document.getElementById(id));
+      const steps    = document.querySelectorAll('.progress-rail .step');
+      const setActive = (id) => {
+        steps.forEach(s => s.classList.toggle('active', s.dataset.section === id));
+      };
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) setActive(e.target.id);
+        });
+      }, { threshold: 0.4 });
+      sections.forEach(s => s && io.observe(s));
+      setActive('hero');
+    })();
+  </script>
+
+</body>
+</html>
